@@ -1,0 +1,410 @@
+/* ── DRF Act 1 | Night Sky Theme ── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg1:         #020b18;
+  --bg2:         #071428;
+  --bg3:         #0c1d3a;
+  --surface:     rgba(10,20,45,0.85);
+  --surface2:    rgba(15,28,58,0.9);
+  --glass:       rgba(255,255,255,0.06);
+  --border:      rgba(255,255,255,0.08);
+  --border2:     rgba(255,255,255,0.14);
+  --text:        #e8edf8;
+  --text2:       #b8c4dc;
+  --muted:       #6a7a9a;
+  --accent:      #4f9eff;
+  --accent-soft: rgba(79,158,255,0.12);
+  --accent-hover:#3a8eef;
+  --gold:        #ffc94a;
+  --gold-soft:   rgba(255,201,74,0.12);
+  --danger:      #ff5e6c;
+  --danger-soft: rgba(255,94,108,0.1);
+  --success:     #3de0a0;
+  --success-soft:rgba(61,224,160,0.1);
+  --moon:        #fff8e0;
+  --radius:      12px;
+  --radius-lg:   18px;
+  --shadow-sm:   0 2px 10px rgba(0,0,0,0.4);
+  --shadow-md:   0 6px 24px rgba(0,0,0,0.5);
+  --shadow-lg:   0 20px 60px rgba(0,0,0,0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 20% 20%, #0d1f4a 0%, #060e22 50%, #020810 100%);
+  background-attachment: fixed;
+}
+
+/* ── STARS LAYER ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 8%,  rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 38% 22%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 52% 5%,  rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 63% 18%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 25%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 42% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5%  45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 42%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 38%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(2px 2px at 18% 12%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(2px 2px at 46% 28%, rgba(200,220,255,0.8) 0%, transparent 100%),
+    radial-gradient(2px 2px at 72% 8%,  rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(2px 2px at 94% 32%, rgba(200,220,255,0.7) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 52%, rgba(255,255,220,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 48% 58%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 82% 48%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 62%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 67% 65%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    /* Moon glow */
+    radial-gradient(60px 60px at 85% 12%, rgba(255,248,200,0.25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── BUILDINGS LAYER ── */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%20500'%20preserveAspectRatio='xMidYMax%20slice'%3E%20%20%3Cdefs%3E%20%20%20%3ClinearGradient%20id='bld1'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%20%20%20%20%3Cstop%20offset='0%25'%20stop-color='%232c3e6b'/%3E%20%20%20%20%3Cstop%20offset='100%25'%20stop-color='%231a2540'/%3E%20%20%20%3C/linearGradient%3E%20%20%20%3ClinearGradient%20id='bld2'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%20%20%20%20%3Cstop%20offset='0%25'%20stop-color='%23253460'/%3E%20%20%20%20%3Cstop%20offset='100%25'%20stop-color='%23161e38'/%3E%20%20%20%3C/linearGradient%3E%20%20%20%3ClinearGradient%20id='bld3'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%20%20%20%20%3Cstop%20offset='0%25'%20stop-color='%231e2d55'/%3E%20%20%20%20%3Cstop%20offset='100%25'%20stop-color='%23111828'/%3E%20%20%20%3C/linearGradient%3E%20%20%20%3ClinearGradient%20id='glass'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%20%20%20%20%3Cstop%20offset='0%25'%20stop-color='%233a5080'%20stop-opacity='0.5'/%3E%20%20%20%20%3Cstop%20offset='50%25'%20stop-color='%235a78b0'%20stop-opacity='0.3'/%3E%20%20%20%20%3Cstop%20offset='100%25'%20stop-color='%233a5080'%20stop-opacity='0.5'/%3E%20%20%20%3C/linearGradient%3E%20%20%20%3Cfilter%20id='glow'%3E%20%20%20%20%3CfeGaussianBlur%20stdDeviation='1.5'%20result='blur'/%3E%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in='blur'/%3E%3CfeMergeNode%20in='SourceGraphic'/%3E%3C/feMerge%3E%20%20%20%3C/filter%3E%20%20%3C/defs%3E%20%20%3C!--%20GROUND%20--%3E%20%20%3Crect%20x='0'%20y='470'%20width='1440'%20height='30'%20fill='%230f1520'/%3E%20%20%3Crect%20x='0'%20y='465'%20width='1440'%20height='8'%20fill='%23151d30'/%3E%20%20%3C!--%20===%20FAR%20LEFT%20SLIM%20TOWER%20===%20--%3E%20%20%3Crect%20x='30'%20y='200'%20width='45'%20height='270'%20fill='url(%23bld3)'%20rx='1'/%3E%20%20%3C!--%20antenna%20--%3E%20%20%3Crect%20x='50'%20y='185'%20width='3'%20height='18'%20fill='%232a3a60'/%3E%20%20%3Crect%20x='48'%20y='195'%20width='7'%20height='2'%20fill='%232a3a60'/%3E%20%20%3C!--%20facade%20lines%20--%3E%20%20%3Crect%20x='30'%20y='200'%20width='2'%20height='270'%20fill='rgba(255,255,255,0.04)'/%3E%20%20%3Crect%20x='73'%20y='200'%20width='2'%20height='270'%20fill='rgba(0,0,0,0.2)'/%3E%20%20%3C!--%20windows%20rows%20--%3E%20%20%3Crect%20x='35'%20y='210'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='46'%20y='210'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='0.5'/%3E%20%20%3Crect%20x='57'%20y='210'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='35'%20y='225'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='0.5'/%3E%20%20%3Crect%20x='46'%20y='225'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='57'%20y='225'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='0.5'/%3E%20%20%3Crect%20x='35'%20y='240'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='46'%20y='240'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='57'%20y='240'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.5'%20rx='0.5'/%3E%20%20%3Crect%20x='35'%20y='255'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.5'%20rx='0.5'/%3E%20%20%3Crect%20x='46'%20y='255'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='57'%20y='255'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='35'%20y='270'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='46'%20y='270'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.5'%20rx='0.5'/%3E%20%20%3Crect%20x='57'%20y='270'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.7'%20rx='0.5'/%3E%20%20%3Crect%20x='35'%20y='285'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.5'%20rx='0.5'/%3E%20%20%3Crect%20x='46'%20y='285'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='57'%20y='285'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.5'%20rx='0.5'/%3E%20%20%3Crect%20x='35'%20y='300'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.7'%20rx='0.5'/%3E%20%20%3Crect%20x='46'%20y='300'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='57'%20y='300'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.7'%20rx='0.5'/%3E%20%20%3C!--%20===%20LEFT%20WIDE%20APARTMENT%20BLOCK%20===%20--%3E%20%20%3Crect%20x='80'%20y='150'%20width='220'%20height='320'%20fill='url(%23bld1)'%20rx='2'/%3E%20%20%3C!--%20top%20decorative%20ledge%20--%3E%20%20%3Crect%20x='78'%20y='148'%20width='224'%20height='6'%20fill='%23374878'%20rx='1'/%3E%20%20%3C!--%20vertical%20facade%20divisions%20--%3E%20%20%3Crect%20x='80'%20y='150'%20width='3'%20height='320'%20fill='rgba(255,255,255,0.05)'/%3E%20%20%3Crect%20x='150'%20y='150'%20width='2'%20height='320'%20fill='rgba(0,0,0,0.15)'/%3E%20%20%3Crect%20x='220'%20y='150'%20width='2'%20height='320'%20fill='rgba(0,0,0,0.15)'/%3E%20%20%3Crect%20x='297'%20y='150'%20width='3'%20height='320'%20fill='rgba(0,0,0,0.2)'/%3E%20%20%3C!--%20horizontal%20floor%20lines%20--%3E%20%20%3Crect%20x='80'%20y='172'%20width='220'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='80'%20y='196'%20width='220'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='80'%20y='220'%20width='220'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='80'%20y='244'%20width='220'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='80'%20y='268'%20width='220'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='80'%20y='292'%20width='220'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='80'%20y='316'%20width='220'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='80'%20y='340'%20width='220'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3C!--%20windows%20col%201%20--%3E%20%20%3Crect%20x='88'%20y='158'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='175'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='199'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='223'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='247'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='271'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='295'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='319'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='343'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.7'%20rx='1'/%3E%20%20%3Crect%20x='88'%20y='367'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3C!--%20windows%20col%202%20--%3E%20%20%3Crect%20x='108'%20y='158'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='175'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='199'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='223'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='247'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='271'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='295'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='319'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='343'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='108'%20y='367'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.75'%20rx='1'/%3E%20%20%3C!--%20windows%20col%203%20--%3E%20%20%3Crect%20x='128'%20y='158'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='175'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='199'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='223'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='247'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='271'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='295'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='319'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='343'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.7'%20rx='1'/%3E%20%20%3Crect%20x='128'%20y='367'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3C!--%20col%204%20--%3E%20%20%3Crect%20x='158'%20y='158'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='175'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='199'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='223'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='247'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='271'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='295'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='319'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='343'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.75'%20rx='1'/%3E%20%20%3Crect%20x='158'%20y='367'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3C!--%20col%205%20--%3E%20%20%3Crect%20x='178'%20y='158'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='175'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='199'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='223'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='247'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='271'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='295'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='319'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='343'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.7'%20rx='1'/%3E%20%20%3Crect%20x='178'%20y='367'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3C!--%20col%206%20--%3E%20%20%3Crect%20x='228'%20y='158'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='175'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='199'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='223'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='247'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='271'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='295'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='319'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.75'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='343'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='228'%20y='367'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3C!--%20col%207%20--%3E%20%20%3Crect%20x='248'%20y='158'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='175'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='199'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='223'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='247'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='271'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='295'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='319'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='343'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.7'%20rx='1'/%3E%20%20%3Crect%20x='248'%20y='367'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3C!--%20col%208%20--%3E%20%20%3Crect%20x='268'%20y='158'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='175'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='199'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='223'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='247'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='271'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='295'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='319'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='343'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.75'%20rx='1'/%3E%20%20%3Crect%20x='268'%20y='367'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3C!--%20===%20CENTER%20SKYSCRAPER%20===%20--%3E%20%20%3C!--%20base%20wider%20--%3E%20%20%3Crect%20x='630'%20y='290'%20width='180'%20height='180'%20fill='url(%23bld1)'%20rx='1'/%3E%20%20%3C!--%20mid%20section%20--%3E%20%20%3Crect%20x='648'%20y='160'%20width='144'%20height='135'%20fill='url(%23bld2)'%20rx='1'/%3E%20%20%3C!--%20top%20section%20--%3E%20%20%3Crect%20x='662'%20y='90'%20width='116'%20height='75'%20fill='url(%23bld3)'%20rx='1'/%3E%20%20%3C!--%20spire%20--%3E%20%20%3Crect%20x='716'%20y='40'%20width='8'%20height='55'%20fill='%231a2540'/%3E%20%20%3Crect%20x='712'%20y='52'%20width='16'%20height='3'%20fill='%23253060'/%3E%20%20%3Crect%20x='718'%20y='42'%20width='4'%20height='4'%20fill='%23d4921a'%20opacity='0.9'%20rx='50%25'/%3E%20%20%3C!--%20glass%20curtain%20wall%20effect%20--%3E%20%20%3Crect%20x='630'%20y='290'%20width='180'%20height='180'%20fill='url(%23glass)'%20opacity='0.3'/%3E%20%20%3C!--%20facade%20lines%20base%20--%3E%20%20%3Crect%20x='648'%20y='290'%20width='2'%20height='180'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='688'%20y='290'%20width='2'%20height='180'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='728'%20y='290'%20width='2'%20height='180'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='768'%20y='290'%20width='2'%20height='180'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='808'%20y='290'%20width='2'%20height='180'%20fill='rgba(0,0,0,0.1)'/%3E%20%20%3C!--%20base%20windows%20--%3E%20%20%3Crect%20x='636'%20y='298'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='656'%20y='298'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='676'%20y='298'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='696'%20y='298'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='716'%20y='298'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='736'%20y='298'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='756'%20y='298'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='776'%20y='298'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='796'%20y='298'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='636'%20y='316'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='656'%20y='316'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='676'%20y='316'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='696'%20y='316'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='716'%20y='316'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='736'%20y='316'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='756'%20y='316'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='776'%20y='316'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='796'%20y='316'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='636'%20y='334'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='656'%20y='334'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='676'%20y='334'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='696'%20y='334'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='716'%20y='334'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='736'%20y='334'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='756'%20y='334'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='776'%20y='334'%20width='16'%20height='11'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='796'%20y='334'%20width='16'%20height='11'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3C!--%20mid%20windows%20--%3E%20%20%3Crect%20x='653'%20y='168'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='670'%20y='168'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='687'%20y='168'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='704'%20y='168'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='721'%20y='168'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='738'%20y='168'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='755'%20y='168'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='772'%20y='168'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='653'%20y='183'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='670'%20y='183'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='687'%20y='183'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='704'%20y='183'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='721'%20y='183'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='738'%20y='183'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='755'%20y='183'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='772'%20y='183'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='653'%20y='198'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='670'%20y='198'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='687'%20y='198'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='704'%20y='198'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='721'%20y='198'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='738'%20y='198'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='755'%20y='198'%20width='13'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='772'%20y='198'%20width='13'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3C!--%20top%20windows%20--%3E%20%20%3Crect%20x='667'%20y='98'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='682'%20y='98'%20width='11'%20height='8'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='697'%20y='98'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='712'%20y='98'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='727'%20y='98'%20width='11'%20height='8'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='742'%20y='98'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='757'%20y='98'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='667'%20y='112'%20width='11'%20height='8'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='682'%20y='112'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='697'%20y='112'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='712'%20y='112'%20width='11'%20height='8'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='727'%20y='112'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='742'%20y='112'%20width='11'%20height='8'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='757'%20y='112'%20width='11'%20height='8'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3C!--%20===%20RIGHT%20WIDE%20APARTMENT%20BLOCK%20===%20--%3E%20%20%3Crect%20x='1140'%20y='140'%20width='230'%20height='330'%20fill='url(%23bld1)'%20rx='2'/%3E%20%20%3Crect%20x='1138'%20y='138'%20width='234'%20height='6'%20fill='%23374878'%20rx='1'/%3E%20%20%3C!--%20facade%20divisions%20--%3E%20%20%3Crect%20x='1140'%20y='140'%20width='3'%20height='330'%20fill='rgba(255,255,255,0.05)'/%3E%20%20%3Crect%20x='1215'%20y='140'%20width='2'%20height='330'%20fill='rgba(0,0,0,0.15)'/%3E%20%20%3Crect%20x='1290'%20y='140'%20width='2'%20height='330'%20fill='rgba(0,0,0,0.15)'/%3E%20%20%3Crect%20x='1367'%20y='140'%20width='3'%20height='330'%20fill='rgba(0,0,0,0.2)'/%3E%20%20%3C!--%20floor%20lines%20--%3E%20%20%3Crect%20x='1140'%20y='162'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='1140'%20y='186'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='1140'%20y='210'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='1140'%20y='234'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='1140'%20y='258'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='1140'%20y='282'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='1140'%20y='306'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='1140'%20y='330'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3Crect%20x='1140'%20y='354'%20width='230'%20height='1'%20fill='rgba(255,255,255,0.06)'/%3E%20%20%3C!--%20windows%20right%20block%20-%20col1%20--%3E%20%20%3Crect%20x='1148'%20y='148'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='165'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='189'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='213'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='237'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='261'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='285'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='309'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='333'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1148'%20y='357'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3C!--%20col2%20--%3E%20%20%3Crect%20x='1168'%20y='148'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='165'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='189'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='213'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='237'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='261'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='285'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='309'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='333'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='1168'%20y='357'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3C!--%20col3%20--%3E%20%20%3Crect%20x='1188'%20y='148'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='165'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='189'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='213'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='237'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='261'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='285'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='309'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='333'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.75'%20rx='1'/%3E%20%20%3Crect%20x='1188'%20y='357'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3C!--%20col4%20--%3E%20%20%3Crect%20x='1223'%20y='148'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='165'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='189'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='213'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='237'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='261'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='285'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='309'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='333'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1223'%20y='357'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3C!--%20col5%20--%3E%20%20%3Crect%20x='1243'%20y='148'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='165'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='189'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='213'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='237'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='261'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='285'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='309'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='333'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1243'%20y='357'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3C!--%20col6%20--%3E%20%20%3Crect%20x='1298'%20y='148'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='165'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='189'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='213'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='237'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='261'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='285'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='309'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.75'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='333'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1298'%20y='357'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3C!--%20col7%20--%3E%20%20%3Crect%20x='1318'%20y='148'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='165'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='189'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='213'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='237'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='261'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='285'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='309'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='333'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1318'%20y='357'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3C!--%20col8%20--%3E%20%20%3Crect%20x='1338'%20y='148'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='165'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.55'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='189'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='213'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='237'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.6'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='261'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.9'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='285'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.85'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='309'%20width='14'%20height='10'%20fill='%234a6090'%20opacity='0.5'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='333'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.8'%20rx='1'/%3E%20%20%3Crect%20x='1338'%20y='357'%20width='14'%20height='10'%20fill='%23d4921a'%20opacity='0.75'%20rx='1'/%3E%20%20%3C!--%20===%20RIGHT%20SLIM%20TOWER%20===%20--%3E%20%20%3Crect%20x='1370'%20y='210'%20width='50'%20height='260'%20fill='url(%23bld3)'%20rx='1'/%3E%20%20%3Crect%20x='1392'%20y='196'%20width='3'%20height='17'%20fill='%231e2d50'/%3E%20%20%3Crect%20x='1390'%20y='206'%20width='7'%20height='2'%20fill='%231e2d50'/%3E%20%20%3Crect%20x='1375'%20y='218'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='1386'%20y='218'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.55'%20rx='0.5'/%3E%20%20%3Crect%20x='1397'%20y='218'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='0.5'/%3E%20%20%3Crect%20x='1408'%20y='218'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='0.5'/%3E%20%20%3Crect%20x='1375'%20y='233'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.55'%20rx='0.5'/%3E%20%20%3Crect%20x='1386'%20y='233'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='1397'%20y='233'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='0.5'/%3E%20%20%3Crect%20x='1408'%20y='233'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='0.5'/%3E%20%20%3Crect%20x='1375'%20y='248'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='1386'%20y='248'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='0.5'/%3E%20%20%3Crect%20x='1397'%20y='248'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.55'%20rx='0.5'/%3E%20%20%3Crect%20x='1408'%20y='248'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='1375'%20y='263'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='0.5'/%3E%20%20%3Crect%20x='1386'%20y='263'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.9'%20rx='0.5'/%3E%20%20%3Crect%20x='1397'%20y='263'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%20%3Crect%20x='1408'%20y='263'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.55'%20rx='0.5'/%3E%20%20%3Crect%20x='1375'%20y='278'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.85'%20rx='0.5'/%3E%20%20%3Crect%20x='1386'%20y='278'%20width='7'%20height='9'%20fill='%234a6090'%20opacity='0.6'%20rx='0.5'/%3E%20%20%3Crect%20x='1397'%20y='278'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.9'%20rx='0.5'/%3E%20%20%3Crect%20x='1408'%20y='278'%20width='7'%20height='9'%20fill='%23d4921a'%20opacity='0.8'%20rx='0.5'/%3E%20%3C/svg%3E%20");
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 1;
+  filter: brightness(0.55) saturate(0.85);
+  opacity: 0.95;
+}
+
+/* Moon */
+.moon {
+  position: fixed;
+  top: 6%;
+  right: 12%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fffde0, #ffeea0);
+  box-shadow: 0 0 30px 10px rgba(255,240,150,0.25), 0 0 80px 30px rgba(255,230,100,0.1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: rgba(4,10,28,0.88);
+  border-bottom: 1px solid rgba(79,158,255,0.12);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5), 0 1px 0 rgba(79,158,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 1.5rem;
+  backdrop-filter: blur(20px);
+}
+
+.header-left { display: flex; align-items: center; gap: 0.9rem; }
+
+.header-logo {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #1a5fcc 0%, #0d3a8a 100%);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 3px 16px rgba(79,158,255,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+
+.site-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700; color: #e8edf8;
+  letter-spacing: -0.01em; line-height: 1.1;
+}
+
+.header-sub {
+  font-size: 0.68rem; color: rgba(255,255,255,0.35);
+  display: block; font-weight: 400; margin-top: 2px; letter-spacing: 0.03em;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex; gap: 0.2rem;
+  background: rgba(255,255,255,0.05);
+  padding: 0.25rem; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.tab {
+  padding: 0.42rem 1.1rem; border: none; border-radius: 7px;
+  background: transparent; color: rgba(255,255,255,0.4);
+  cursor: pointer; font-size: 0.82rem; font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.15s ease; white-space: nowrap;
+}
+.tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.tab.active {
+  background: linear-gradient(135deg, #1a5fcc, #0d3a8a);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(79,158,255,0.4);
+}
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 940px; margin: 0 auto;
+  padding: 2.5rem 1.5rem 12rem;
+  position: relative; z-index: 3;
+}
+
+.panel { display: block; }
+
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;
+}
+
+.panel-title-group { display: flex; align-items: center; gap: 0.8rem; }
+
+.panel-title-group h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: #e8edf8;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(79,158,255,0.3);
+}
+
+.count-badge {
+  background: rgba(255,201,74,0.12); color: var(--gold);
+  font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.7rem;
+  border-radius: 20px; border: 1px solid rgba(255,201,74,0.25);
+}
+
+/* ── TABLE ── */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(79,158,255,0.15);
+  border-radius: var(--radius-lg);
+  background: rgba(8,16,38,0.82);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+}
+
+.crud-table { width: 100%; border-collapse: collapse; }
+
+.crud-table th {
+  padding: 0.85rem 1.3rem; text-align: left;
+  border-bottom: 1px solid rgba(79,158,255,0.1);
+  font-weight: 700; color: var(--muted);
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em;
+  background: rgba(10,20,50,0.6);
+}
+
+.crud-table td {
+  padding: 1.05rem 1.3rem; text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.9rem; color: var(--text2);
+}
+
+.crud-table tbody tr:last-child td { border-bottom: none; }
+.crud-table tbody tr { transition: background 0.12s; }
+.crud-table tbody tr:hover { background: rgba(79,158,255,0.05); }
+
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 4rem 2rem; gap: 0.75rem;
+}
+.empty-icon { font-size: 2.5rem; opacity: 0.3; }
+.empty-state p { color: var(--muted); font-size: 0.88rem; }
+
+.id-badge {
+  display: inline-flex; background: rgba(255,255,255,0.05); color: var(--muted);
+  font-family: monospace; font-size: 0.76rem; padding: 0.22rem 0.6rem;
+  border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); font-weight: 600;
+}
+
+.bldg-badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  background: var(--gold-soft); color: #e0a830;
+  font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem;
+  border-radius: 7px; border: 1px solid rgba(255,201,74,0.2);
+}
+
+.dept-name { font-weight: 600; color: var(--text); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.35rem; padding: 0.58rem 1.25rem;
+  border-radius: var(--radius); font-size: 0.875rem; font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+  border: 1px solid transparent; transition: all 0.16s ease;
+  white-space: nowrap; line-height: 1;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1a5fcc 0%, #0d3a8a 100%);
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(79,158,255,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2a72e0 0%, #1048a8 100%);
+  box-shadow: 0 5px 22px rgba(79,158,255,0.55);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-sm { padding: 0.38rem 0.9rem; font-size: 0.78rem; }
+
+.btn-edit {
+  background: rgba(255,255,255,0.05);
+  color: var(--accent); border-color: rgba(79,158,255,0.2);
+}
+.btn-edit:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+.btn-delete {
+  background: rgba(255,255,255,0.05);
+  color: var(--danger); border-color: rgba(255,94,108,0.2);
+}
+.btn-delete:hover { background: var(--danger-soft); border-color: var(--danger); }
+
+.btn-cancel {
+  background: rgba(255,255,255,0.05);
+  color: var(--muted); border-color: rgba(255,255,255,0.1);
+}
+.btn-cancel:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+
+.actions-cell { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+/* ── MODAL ── */
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem; animation: fadeIn 0.15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,5,20,0.7); backdrop-filter: blur(10px);
+}
+
+.modal-content {
+  position: relative;
+  background: rgba(8,16,38,0.96);
+  border: 1px solid rgba(79,158,255,0.18);
+  border-radius: var(--radius-lg);
+  min-width: 360px; max-width: 460px; width: 100%;
+  max-height: 90vh; overflow: auto;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.04);
+  animation: slideUp 0.22s ease;
+  backdrop-filter: blur(24px);
+}
+
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.3rem 1.5rem;
+  border-bottom: 1px solid rgba(79,158,255,0.1);
+  background: rgba(10,22,55,0.8);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.modal-title-group { display: flex; align-items: center; gap: 0.7rem; }
+
+.modal-icon {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, #1a5fcc, #0d3a8a);
+  color: white; border-radius: 9px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 0.9rem; font-weight: 700; flex-shrink: 0;
+  box-shadow: 0 3px 12px rgba(79,158,255,0.4);
+}
+
+.modal-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--text);
+}
+
+.modal-close {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--muted); font-size: 0.85rem; cursor: pointer;
+  padding: 0.32rem 0.65rem; border-radius: 7px; transition: all 0.15s;
+  font-family: inherit;
+}
+.modal-close:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+.modal-body { padding: 1.5rem; }
+
+.form-group { margin-bottom: 1.15rem; }
+.form-group:last-of-type { margin-bottom: 0; }
+
+.form-group label {
+  display: block; margin-bottom: 0.42rem;
+  font-size: 0.72rem; font-weight: 700; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+
+.form-group input, .form-group select {
+  width: 100%; padding: 0.68rem 1rem;
+  border: 1.5px solid rgba(79,158,255,0.15); border-radius: var(--radius);
+  background: rgba(5,12,32,0.7); color: var(--text);
+  font-size: 0.9rem; font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.15s;
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none; border-color: var(--accent);
+  background: rgba(8,18,45,0.9);
+  box-shadow: 0 0 0 3px rgba(79,158,255,0.12);
+}
+.form-group input::placeholder { color: #3a4a6a; }
+.form-group select option { background: #0a1428; color: var(--text); }
+
+.form-actions { margin-top: 1.5rem; display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+/* ── MESSAGES ── */
+.msg {
+  padding: 0.85rem 1.1rem; border-radius: var(--radius);
+  margin-bottom: 1.25rem; font-size: 0.875rem; font-weight: 600;
+  display: flex; align-items: center; gap: 0.65rem;
+  border: 1px solid transparent; animation: slideDown 0.2s ease;
+  backdrop-filter: blur(12px);
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.msg-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700; flex-shrink: 0;
+}
+
+.msg.error   { background: rgba(255,94,108,0.1); color: #ff8a95; border-color: rgba(255,94,108,0.25); }
+.msg.error   .msg-icon { background: var(--danger); color: white; }
+.msg.success { background: rgba(61,224,160,0.08); color: #5ee8b8; border-color: rgba(61,224,160,0.2); }
+.msg.success .msg-icon { background: var(--success); color: #0a1428; }
